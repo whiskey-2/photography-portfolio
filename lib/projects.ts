@@ -54,7 +54,16 @@ function parseFrontmatter(
   }
 
   if (typeof raw.title !== "string") return null;
-  if (typeof raw.date !== "string") return null;
+  // gray-matter parses `date: 2026-04-12` as a Date; accept either.
+  const rawDate = raw.date;
+  let date: string;
+  if (typeof rawDate === "string") {
+    date = rawDate;
+  } else if (rawDate instanceof Date && !Number.isNaN(rawDate.getTime())) {
+    date = rawDate.toISOString().slice(0, 10);
+  } else {
+    return null;
+  }
   if (typeof raw.cover !== "string") return null;
 
   const category = raw.category;
@@ -65,7 +74,7 @@ function parseFrontmatter(
   return {
     title: raw.title,
     slug: typeof raw.slug === "string" ? raw.slug : slugFromDir,
-    date: raw.date,
+    date,
     location: typeof raw.location === "string" ? raw.location : undefined,
     category,
     cover: raw.cover,
