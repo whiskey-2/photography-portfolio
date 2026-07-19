@@ -2,26 +2,111 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ───────────────────────────────────────────────────────────────
+   Motion system — a single block, ≤1.5 KB gzipped.
+   Pure CSS, no JS libraries. `prefers-reduced-motion` honored.
+   ─────────────────────────────────────────────────────────────── */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ease-out-soft: cubic-bezier(0.2, 0.6, 0.2, 1);
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-deliberate: 600ms;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes hero-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
+@keyframes ken-burns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(0, -12px, 0);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f4efe8;
+  color: #1a1816;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scroll-triggered reveal. Modern browsers (Chrome/Edge 115+, Safari 17.4+)
+   animate via the native scroll-timeline, zero JS. Legacy browsers fall back
+   via components/RevealOnScrollFallback.tsx (loaded only when needed). */
+.reveal-on-scroll {
+  animation: fade-up var(--dur-base) var(--ease-out-soft) both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 100%;
+}
+
+/* Stagger: first 12 visible tiles fade up 40ms apart via --i. */
+.reveal-on-scroll[data-i] {
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal-on-scroll,
+  .hero-in,
+  .ken-burns {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Link underline draw — 0% → 100% width on hover. */
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: bottom;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    transition: background-size var(--dur-base) var(--ease-out-soft);
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+  .monogram-hover {
+    transition: transform var(--dur-base) var(--ease-out-soft);
+  }
+  .monogram-hover:hover,
+  .monogram-hover:focus-visible {
+    transform: scale(1.02);
   }
 }
