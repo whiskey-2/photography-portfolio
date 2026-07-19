@@ -37,30 +37,41 @@ function parseFrontmatter(
   raw: Record<string, unknown>,
   slugFromDir: string
 ): ProjectFrontmatter | null {
-  const isString = (v: unknown): v is string => typeof v === "string";
-  const isStringArray = (v: unknown): v is string[] =>
-    Array.isArray(v) && v.every((x) => typeof x === "string");
+  // Gallery may come from Decap as a list of objects ({image: "/uploads/..."}),
+  // or from hand-written markdown as a flat string array — normalize to strings.
+  if (!Array.isArray(raw.gallery) || raw.gallery.length === 0) return null;
+  const gallery: string[] = [];
+  for (const item of raw.gallery) {
+    if (typeof item === "string") {
+      gallery.push(item);
+    } else if (item !== null && typeof item === "object" && "image" in item) {
+      const img = item.image;
+      if (typeof img !== "string") return null;
+      gallery.push(img);
+    } else {
+      return null;
+    }
+  }
 
-  if (!isString(raw.title)) return null;
-  if (!isString(raw.date)) return null;
-  if (!isString(raw.cover)) return null;
-  if (!isStringArray(raw.gallery)) return null;
+  if (typeof raw.title !== "string") return null;
+  if (typeof raw.date !== "string") return null;
+  if (typeof raw.cover !== "string") return null;
 
-  const category = raw.category as unknown;
+  const category = raw.category;
   if (category !== "nature" && category !== "street" && category !== "sports") {
     return null;
   }
 
   return {
     title: raw.title,
-    slug: isString(raw.slug) ? raw.slug : slugFromDir,
+    slug: typeof raw.slug === "string" ? raw.slug : slugFromDir,
     date: raw.date,
-    location: isString(raw.location) ? raw.location : undefined,
+    location: typeof raw.location === "string" ? raw.location : undefined,
     category,
     cover: raw.cover,
-    description: isString(raw.description) ? raw.description : undefined,
+    description: typeof raw.description === "string" ? raw.description : undefined,
     featured: raw.featured === true,
-    gallery: raw.gallery,
+    gallery,
   };
 }
 

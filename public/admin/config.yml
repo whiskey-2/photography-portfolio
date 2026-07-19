@@ -1,0 +1,78 @@
+# Decap CMS configuration.
+# Backend: GitHub (content lives as markdown files in this repo).
+# OAuth proxy: /api/oauth/* (see Step 4 + README for the GitHub OAuth App setup).
+
+backend:
+  name: github
+  repo: <user-name>/photo-portfolio     # README: replace with your GitHub repo
+  branch: main
+  # Decap expects the OAuth proxy at ${base_url}/api/oauth for a custom server.
+  base_url: ""                           # empty → uses same origin as /admin
+  auth_endpoint: /api/oauth              # Vercel serverless function from Step 4
+
+media_folder: "public/uploads/projects"
+public_folder: "/uploads/projects"
+
+# One shoot = one folder under content/projects/<slug>/index.md.
+# Folder collections create a new subfolder per entry when `path` is set.
+collections:
+  - name: "projects"
+    label: "Projects"
+    label_singular: "Project"
+    folder: "content/projects"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    path: "{{slug}}/index"
+    media_folder: ""                     # inherit collection media_folder
+    public_folder: ""                    # inherit collection public_folder
+    summary: "{{title}} — {{category}} — {{date}}"
+    sortable_fields: ["date", "title", "category"]
+    view_filters:
+      - label: "Featured"
+        field: featured
+        pattern: true
+      - label: "Nature"
+        field: category
+        pattern: "nature"
+      - label: "Street"
+        field: category
+        pattern: "street"
+      - label: "Sports"
+        field: category
+        pattern: "sports"
+    fields:
+      - { label: "Title", name: "title", widget: "string", required: true, hint: "Display name of the shoot, e.g. \"Coastal moorland, dawn\"" }
+      - { label: "Slug", name: "slug", widget: "string", required: true, pattern: ["^[a-z0-9-]+$", "lowercase letters, digits, hyphens only"], hint: "URL path. Lowercase with hyphens." }
+      - { label: "Date", name: "date", widget: "datetime", required: true, hint: "Shoot date (ISO). Used for sorting." }
+      - { label: "Location", name: "location", widget: "string", required: false, hint: "e.g. \"Peak District, UK\"" }
+      - label: "Category"
+        name: "category"
+        widget: "select"
+        required: true
+        default: "nature"
+        options: ["nature", "street", "sports"]
+      - { label: "Cover image", name: "cover", widget: "image", required: true, hint: "JPEG straight from your camera. The framework handles AVIF/WebP conversion at serve time." }
+      - { label: "Description", name: "description", widget: "text", required: false, hint: "Shown in the project intro. Optional." }
+      - { label: "Featured on home", name: "featured", widget: "boolean", required: false, default: false, hint: "If true (or most-recent if none flagged), this shoot's cover is the home hero." }
+      - label: "Gallery"
+        name: "gallery"
+        widget: "list"
+        required: true
+        min: 1
+        field: { label: "Image", name: "image", widget: "image", hint: "Camera JPEG. No resizing or renaming needed." }
+        hint: "All images in this shoot. Adds a new image each time. Drop them in any order — the grid uses grid-auto-flow: dense."
+      - { label: "Body", name: "body", widget: "markdown", required: false, hint: "Optional long-form notes. Rendered below the description." }
+
+  - name: "about"
+    label: "About page"
+    delete: false
+    editor:
+      preview: true
+    files:
+      - label: "About"
+        name: "about"
+        file: "content/about.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string", required: true }
+          - { label: "Body", name: "body", widget: "markdown", required: true }

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Content Manager</title>
+    <link rel="icon" href="/favicon.ico" />
+    <style>
+      html, body { height: 100%; margin: 0; background: #f4efe8; }
+      #nc-root { height: 100vh; }
+    </style>
+  </head>
+  <body>
+    <div id="nc-root"></div>
+    <script src="https://unpkg.com/decap-cms@^3.6.0/dist/decap-cms.js"></script>
+    <script>
+      // Smooth over Decap's localStorage quirks on some browsers.
+      window.CMS_MANUAL_INIT = false;
+    </script>
+  </body>
+</html>
