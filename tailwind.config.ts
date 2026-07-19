@@ -9,10 +9,12 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bone: "#f4efe8",
-        charcoal: "#1a1816",
-        accent: "#8a7355",
-        muted: "#6b6660",
+        // Mersi-aligned: cream paper, near-black ink. Token names kept
+        // stable so existing classes (bg-bone, text-charcoal) resolve.
+        bone: "#EDE7DE",
+        charcoal: "#1A1A1A",
+        accent: "#7A6F62",
+        muted: "#8B847B",
       },
       fontFamily: {
         serif: ["var(--font-fraunces)", "Georgia", "serif"],

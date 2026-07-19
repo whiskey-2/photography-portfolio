@@ -1,41 +1,34 @@
 import Link from "next/link";
 
 const NAV = [
-  { href: "/projects", label: "Work" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
+  { href: "/projects", label: "work" },
+  { href: "/about", label: "about" },
+  { href: "/contact", label: "contact" },
 ] as const;
 
 /**
- * Sticky header. Transparent at top of the page (so the hero image stays
- * full-bleed with no chrome above it), fading to a blurred-bone bar as the
- * user scrolls past 24px. Pure CSS — no scroll listeners. The `backdrop-blur`
- * + `bg-bone/80` pair creates the fade naturally because the page's bone
- * background sits behind the (initially transparent) header until scrolled.
+ * Mersi-style ultra-minimal header. Lowercase nav, no borders, no chrome.
+ * Transparent at the top of the page so the hero image sits full-bleed;
+ * the bone/80 backdrop-blur kicks in only after the user scrolls.
+ * Tiny vertical footprint — the photos are the page, not the header.
  */
 export function SiteHeader() {
   return (
-    <header
-      className="sticky top-0 z-50 backdrop-blur-sm bg-bone/80 border-b border-charcoal/5 transition-colors"
-      style={{
-        transitionDuration: "var(--dur-base)",
-        transitionTimingFunction: "var(--ease-out-soft)",
-      }}
-    >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 h-14 flex items-center justify-between">
+    <header className="sticky top-0 z-50 backdrop-blur-sm transition-colors duration-[var(--dur-base)] ease-[var(--ease-out-soft)] bg-transparent">
+      <div className="mx-auto max-w-[1600px] px-6 sm:px-10 h-14 flex items-center justify-between">
         <Link
           href="/"
-          className="font-serif text-lg tracking-tight link-underline"
+          className="font-serif text-base tracking-tight link-underline lowercase"
         >
-          {/* Placeholder — replace with the user's name on day one. */}
-          Photography
+          {/* Placeholder — replace with the photographer's name on day one. */}
+          photography
         </Link>
-        <nav className="flex items-center gap-5 text-sm">
+        <nav className="flex items-center gap-6 text-xs uppercase tracking-[0.18em]">
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="link-underline text-charcoal/80 hover:text-charcoal"
+              className="link-underline text-charcoal/70 hover:text-charcoal"
             >
               {item.label}
             </Link>

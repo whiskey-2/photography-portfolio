@@ -48,23 +48,27 @@ html {
 }
 
 body {
-  background-color: #f4efe8;
-  color: #1a1816;
+  background-color: #EDE7DE;
+  color: #1A1A1A;
   font-family: var(--font-inter), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Mersi visual language: square corners everywhere. Override any
+   utility class that tries to round. */
+* {
+  border-radius: 0 !important;
+}
+
 /* Scroll-triggered reveal. Modern browsers (Chrome/Edge 115+, Safari 17.4+)
-   animate via the native scroll-timeline, zero JS. Legacy browsers fall back
-   via components/RevealOnScrollFallback.tsx (loaded only when needed). */
+   animate via the native scroll-timeline, zero JS. */
 .reveal-on-scroll {
   animation: fade-up var(--dur-base) var(--ease-out-soft) both;
   animation-timeline: view();
   animation-range: entry 0% entry 100%;
 }
 
-/* Stagger: first 12 visible tiles fade up 40ms apart via --i. */
 .reveal-on-scroll[data-i] {
   animation-delay: calc(var(--i, 0) * 40ms);
 }
@@ -89,7 +93,6 @@ body {
   }
 }
 
-/* Link underline draw — 0% → 100% width on hover. */
 @layer utilities {
   .link-underline {
     background-image: linear-gradient(currentColor, currentColor);
